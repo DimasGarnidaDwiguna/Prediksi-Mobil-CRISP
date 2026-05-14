@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Price| dagarnida_d Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon"></span>
+    <span class="brand-text">dsgarnida_d <span class="accent">Garage</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="/" class="active">Dashboard</a></li>
+    <li><a href="/eda">Diagram Charts</a></li>
+  </ul>
+</nav>
+
+<!-- ── Hero ───────────────────────────────────────────────────────── -->
+<header class="hero">
+  <div class="hero-content">
+    <h1>Car Price <span class="accent">Prediction</span></h1>
+    <p class="hero-sub">CRISP-DM Data Science Project · Linear Regression Model</p>
+    <div class="hero-badges">
+      <span class="badge">📊 CRISP-DM</span>
+      <span class="badge">🤖 Linear Regression</span>
+      <span class="badge">🐍 Python · scikit-learn</span>
+      <span class="badge">🌐 Flask Deployment</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ── Section: Top 10 ──────────────────────────────────────────── -->
+  <section class="card">
+    <div class="card-header">
+      <h2> Top 10 Best-Selling Cars</h2>
+      <p class="card-desc">
+        mobil dengan volume penjualan total tertinggi. Ini menjadi dasar rekomendasi produksi kami.
+      </p>
+    </div>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Car Model</th>
+            <th>Sales (K units)</th>
+            <th>Avg Price ($K)</th>
+            <th>Horsepower</th>
+            <th>Fuel Eff. (MPG)</th>
+            <th>Engine (L)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for car in top10 %}
+          {% set i = loop.index0 %}
+          <tr {% if i == 0 %}class="rank-1"{% elif i == 1 %}class="rank-2"{% elif i == 2 %}class="rank-3"{% endif %}>
+            <td class="rank-badge">{{ loop.index }}</td>
+            <td class="car-name">{{ car.Car_Name }}</td>
+            <td class="num-cell">{{ "%.0f"|format(car.Sales) }}</td>
+            <td class="num-cell">${{ "%.1f"|format(car.Price) }}K</td>
+            <td class="num-cell">{{ "%.0f"|format(car.Horsepower) }} HP</td>
+            <td class="num-cell">{{ "%.1f"|format(car.Fuel_efficiency) }}</td>
+            <td class="num-cell">{{ "%.1f"|format(car.Engine_size) }}L</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="card-footer-note">
+      <a href="/eda" class="btn btn-outline">📈 View All Diagram Charts →</a>
+    </div>
+  </section>
+
+  <!-- ── Section: Prediction Form ─────────────────────────────────── -->
+  <section class="card">
+    <div class="card-header">
+      <h2> Predict Car Price</h2>
+      <p class="card-desc">
+        Masukkan spesifikasi mobil di bawah. Model Regresi Linier akan memperkirakan harga pasar.
+      </p>
+    </div>
+
+    <div class="form-grid">
+      <!-- Engine Size -->
+      <div class="form-group">
+        <label for="engine_size">Engine Size (Liters)</label>
+        <input type="number" id="engine_size" step="0.1" min="0.5" max="8.0" value="2.5" />
+        <span class="hint">e.g. 1.8, 2.0, 3.5</span>
+      </div>
+      <!-- Horsepower -->
+      <div class="form-group">
+        <label for="horsepower">Horsepower (HP)</label>
+        <input type="number" id="horsepower" step="1" min="50" max="600" value="180" />
+        <span class="hint">e.g. 140, 200, 310</span>
+      </div>
+      <!-- Wheelbase -->
+      <div class="form-group">
+        <label for="wheelbase">Wheelbase (inches)</label>
+        <input type="number" id="wheelbase" step="0.1" min="90" max="140" value="107.0" />
+        <span class="hint">Typically 95–125 in</span>
+      </div>
+      <!-- Width -->
+      <div class="form-group">
+        <label for="width">Width (inches)</label>
+        <input type="number" id="width" step="0.1" min="60" max="85" value="70.0" />
+        <span class="hint">Typically 65–80 in</span>
+      </div>
+      <!-- Length -->
+      <div class="form-group">
+        <label for="length">Length (inches)</label>
+        <input type="number" id="length" step="0.1" min="140" max="225" value="185.0" />
+        <span class="hint">Typically 160–200 in</span>
+      </div>
+      <!-- Curb Weight -->
+      <div class="form-group">
+        <label for="curb_weight">Curb Weight (lbs)</label>
+        <input type="number" id="curb_weight" step="10" min="1500" max="6000" value="3200" />
+        <span class="hint">Typically 2000–5000 lbs</span>
+      </div>
+      <!-- Fuel Capacity -->
+      <div class="form-group">
+        <label for="fuel_capacity">Fuel Capacity (gallons)</label>
+        <input type="number" id="fuel_capacity" step="0.1" min="8" max="40" value="16.0" />
+        <span class="hint">Typically 12–30 gal</span>
+      </div>
+      <!-- Fuel Efficiency -->
+      <div class="form-group">
+        <label for="fuel_efficiency">Fuel Efficiency (MPG)</label>
+        <input type="number" id="fuel_efficiency" step="1" min="8" max="60" value="26" />
+        <span class="hint">Combined city/highway</span>
+      </div>
+      <!-- Vehicle Type -->
+      <div class="form-group full-width">
+        <label for="vehicle_type">Vehicle Type</label>
+        <select id="vehicle_type">
+          {% for vt in vehicle_types %}
+          <option value="{{ vt }}">{{ vt }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="predict-action">
+      <button id="predict-btn" class="btn btn-primary" onclick="predictPrice()">
+        🔮 Predict Price
+      </button>
+    </div>
+
+    <!-- Result -->
+    <div id="result-box" class="result-box hidden">
+      <div class="result-label">Estimated Market Price</div>
+      <div class="result-price" id="result-price">—</div>
+      <div class="result-note" id="result-note"></div>
+    </div>
+  </section>
+
+  <!-- ── Section: Model Info ───────────────────────────────────────── -->
+  <section class="card info-card">
+    <h2>📋 CRISP-DM Steps Summary</h2>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Business Understanding</strong>
+          <p>Memprediksi harga mobil untuk membantu produsen merencanakan spesifikasi produksi dan strategi penetapan harga.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Data Understanding</strong>
+          <p>157 baris × 16 kolom dari Car_sales.xlsx yang mencakup penjualan, harga, mesin, dimensi, dan efisiensi.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Data Preparation</strong>
+          <p>Nilai yang hilang diisi dengan median/modus. Kolom numerik yang dikodekan tanggal didekode. Fitur diskalakan.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Exploratory Analysis</strong>
+          <p>10 mobil terlaris. Harga, tenaga kuda, efisiensi bahan bakar, dan ukuran mesin divisualisasikan.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <strong>Modeling</strong>
+          <p>Regresi Linier — Pembagian data latih 80% / data uji 20%. Dievaluasi dengan RMSE dan Skor R².</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <strong>Deployment</strong>
+          <p>
+Aplikasi web Flask dapat diakses melalui browser. Endpoint API prediksi waktu nyata berada di /predict.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Prediksi Harga Mobil · Proyek Sains Data CRISP-DM · Dibangun dengan Python, scikit-learn & Flask</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

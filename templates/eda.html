@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagram Charts | dagarnida_d Garage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon"></span>
+    <span class="brand-text">dsgarnida <span class="accent">Garage</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="/">Dashboard</a></li>
+    <li><a href="/eda" class="active">Diagram Charts</a></li>
+  </ul>
+</nav>
+
+<header class="hero hero-small">
+  <div class="hero-content">
+    <h1>Exploratory Data <span class="accent">Analysis</span></h1>
+    <p class="hero-sub">Visualisasi data penjualan mobil CRISP-DM Phase 4</p>
+  </div>
+</header>
+
+<main class="container">
+  {% for img, title in images %}
+  <section class="card chart-card">
+    <h2>{{ title }}</h2>
+    <div class="chart-wrapper">
+      <img
+        src="{{ url_for('static', filename='images/' + img) }}"
+        alt="{{ title }}"
+        class="chart-img"
+        loading="lazy"
+        onerror="this.parentElement.innerHTML='<p class=\'no-chart\'>Chart not yet generated. Run <code>python src/train.py</code> first.</p>'"
+      />
+    </div>
+  </section>
+  {% endfor %}
+</main>
+
+<footer class="footer">
+  <p>Prediksi Harga Mobil · Proyek Sains Data CRISP-DM · Dibangun dengan Python, scikit-learn & Flask</p>
+</footer>
+
+</body>
+</html>
